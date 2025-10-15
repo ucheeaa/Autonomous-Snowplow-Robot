@@ -41,11 +41,11 @@ This project was developed as part of **SYSC 4805 – Computer Systems Design La
 ---
 Repository Links
 
-(Testing/Components/Line Sensor) – Includes test scripts, calibration routines, and data logs for the line sensor module. This folder focuses on reliable line detection and tuning for boundary following.
+[Testing/Components/LineSensor] – Includes test scripts, calibration routines, and data logs for the line sensor module. This folder focuses on reliable line detection and tuning for boundary following.
 
-(Testing/Components/Motors) – Contains motor control tests, speed regulation, and PID tuning data. Used to verify directional control and power management.
+[Testing/Components/Motors] – Contains motor control tests, speed regulation, and PID tuning data. Used to verify directional control and power management.
 
-(Testing/Integration) – Holds incremental integration tests combining multiple modules, such as Motors + IMU, Line Sensor integration, and final full-system evaluation.
+[Testing/Integration] – Holds incremental integration tests combining multiple modules, such as Motors + IMU, Line Sensor integration, and final full-system evaluation.
 
 These folders are designed to support modular development, allowing each component to be validated independently before system-wide integration.
 
