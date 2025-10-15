@@ -4,7 +4,7 @@
 
 The **Autonomous Snowplow** is a robotic system designed to clear a defined area of simulated snow cubes while avoiding static and dynamic obstacles. The robot operates within a closed boundary marked with black tape and is capable of autonomously detecting, navigating, and pushing lightweight wooden cubes outside the perimeter.
 
-This project was developed as part of **SYSC 4805 – Computer Systems Design Lab (Fall 2024)** at **Carleton University**.
+This project was developed as part of **SYSC 4805 – Computer Systems Design Lab (Fall 2025)** at **Carleton University**.
 
 ---
 
