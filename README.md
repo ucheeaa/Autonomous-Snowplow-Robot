@@ -100,8 +100,3 @@ Contributions must follow the modular development guidelines:
 * Submit tested sensor and actuator handlers to GitHub
 * Sequential system integration with performance testing
 
----
-
-## License
-
-*(Specify license here, e.g., MIT License)*
