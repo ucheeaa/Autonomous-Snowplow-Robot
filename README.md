@@ -39,34 +39,15 @@ This project was developed as part of **SYSC 4805 – Computer Systems Design La
 * Exceeding speed limit: -10 cubes (one-time)
 
 ---
-Repository Structure
-Autonomous-Snowplow/
-│
-├── README.md
-├── Testing/
-│   ├── Components/
-│   │   ├── [Line Sensor](Testing/Components/Line%20Sensor)
-│   │   ├── [Motors](Testing/Components/Motors)
-│   │   ├── IMU/
-│   │   └── ObstacleDetection/
-│   └── Integration/
-│       ├── [Motors + IMU](Testing/Integration/Motors%20%2B%20IMU)
-│       ├── [Line Sensor Integration](Testing/Integration/LineSensorIntegration)
-│       └── [Full System](Testing/Integration/FullSystem)
-└── src/
-    ├── main.cpp
-    ├── sensors/
-    └── control/
+Repository Links
 
-Each subfolder contains test scripts, unit tests, and performance logs for specific components or integration stages.
+(Testing/Components/Line Sensor) – Includes test scripts, calibration routines, and data logs for the line sensor module. This folder focuses on reliable line detection and tuning for boundary following.
 
-Testing/Components/Line Sensor – Independent unit tests for line detection and calibration.
+(Testing/Components/Motors) – Contains motor control tests, speed regulation, and PID tuning data. Used to verify directional control and power management.
 
-Testing/Components/Motors – Motor control, PID tuning, and motion verification.
+(Testing/Integration) – Holds incremental integration tests combining multiple modules, such as Motors + IMU, Line Sensor integration, and final full-system evaluation.
 
-Testing/Integration/Motors + IMU – Integration of motion and orientation control.
-
-Testing/Integration/Full System – Final integrated testing including sensors, plow, and navigation.
+These folders are designed to support modular development, allowing each component to be validated independently before system-wide integration.
 
 ## Development Approach
 
