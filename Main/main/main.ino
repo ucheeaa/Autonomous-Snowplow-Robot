@@ -52,6 +52,10 @@ Chan LS[3]={{A3,0,0,BASELINE,false},{A4,0,0,BASELINE,false},{A5,0,0,BASELINE,fal
 //////////////////// HELPERS ////////////////////
 inline int clamp255(int v){ return v<0?0:(v>255?255:v); }
 
+/////////////////// WATCHDOG TIMER ////////////////////
+const unsigned long WATCHDOG_INTERVAL = 300000;
+unsigned long last_kick = 0;
+
 void setDirLeft(bool fwd){
   digitalWrite(MOTOR_DIR_PINS[LEFT_IDX[0]],  fwd ? HIGH : LOW);
   digitalWrite(MOTOR_DIR_PINS[LEFT_IDX[1]],  fwd ? HIGH : LOW);
@@ -208,9 +212,21 @@ void setup(){
   Serial.println(F("[Boustro] Cruise -> stop on black -> back -> U-turn -> push -> cruise"));
   Serial.print(F("[PULSES_90]=")); Serial.print(PULSES_90);
   Serial.print(F("  TURN_DUTY%=")); Serial.println(TURN_DUTY);
+
+  wdt_enable(WDTO_8S);
 }
 
 void loop(){
+
+  unsigned long current_time = millis();
+
+  // Kick the watchdog every 5 minutes
+  if (current_time - last_kick > WATCHDOG_INTERVAL) {
+    Serial.println("Kicking watchdog");
+    wdt_reset(); // Reset the WDT
+    lastKick = now;
+  }
+  
   // emergency stop
   if (Serial.available()){
     char c = Serial.read();
