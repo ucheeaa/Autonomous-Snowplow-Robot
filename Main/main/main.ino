@@ -19,6 +19,7 @@ const int  TRIP_DELTA      = 275;   // baseline + 275 ≈ 925 threshold
 const int  HYSTERESIS      = 80;
 const int  PRE_MARGIN      = 120;   // slow before threshold
 const float EMA_ALPHA      = 0.35f; // smoothing 0..1
+const int WDT_TIMEOUT      = 1280;   // 5 second watchdog timer
 
 // --- Cruise speeds (keep gentle) ---
 const int   CRUISE_PWM  = 90;   // 0..255
@@ -205,17 +206,18 @@ void setup(){
   // Sensors
   initAll();
 
+  // Watchdog timer
+  WDT->WDT_MR = WDT_MR_WDRSTEN | WDT_MR_WDV(WDT_TIMEOUT) | WDT_MR_WDD(WDT_TIMEOUT);
+
   Serial.println(F("[Boustro] Cruise -> stop on black -> back -> U-turn -> push -> cruise"));
   Serial.print(F("[PULSES_90]=")); Serial.print(PULSES_90);
   Serial.print(F("  TURN_DUTY%=")); Serial.println(TURN_DUTY);
-
-  wdt_enable(WDTO_8S);
 }
 
 void loop(){
   
   // Reset the WDT
-  wdt_reset(); 
+  WDT->WDT_CR = WDT_CR_KEY_PASSWD | WDT_CR_WDRSTT;
   
   // emergency stop
   if (Serial.available()){
