@@ -41,11 +41,20 @@ This project was developed as part of **SYSC 4805 – Computer Systems Design La
 ---
 Repository Links
 
-[Testing/Components/LineSensor](Testing/Components/Line Sensor) – Includes test scripts, calibration routines, and data logs for the line sensor module. This folder focuses on reliable line detection and tuning for boundary following.
+[Testing/Components/Encoders](Testing/Components/Encoders) -Includes encoder feedback testing for validating motor rotation, position tracking, and speed measurement accuracy.
+
+[Testing/Components/IRSensor](Testing/Components/IRsensor) - Contains unit tests for IR sensors used in short-range obstacle detection and surface reflection calibration.
+
+[Testing/Components/UltrasonicSensors](Testing/Components/UltrasonicSensors)- Includes ultrasonic sensor tests to evaluate distance measurement accuracy and consistency under different environmental conditions.
+
+[Testing/Components/Watchdog](Testing/Components/Watchdog) - Holds tests for watchdog timer configuration, ensuring system recovery and fault tolerance during unexpected hangs or crashes.
+
+[Testing/Components/LineSensor](Testing/Components/LineSensor) – Includes test scripts, calibration routines, and data logs for the line sensor module. This folder focuses on reliable line detection and tuning for boundary following.
 
 [Testing/Components/Motors](Testing/Components/Motors) – Contains motor control tests, speed regulation, and PID tuning data. Used to verify directional control and power management.
 
 [Testing/Integration](Testing/Integration) – Holds incremental integration tests combining multiple modules, such as Motors + IMU, Line Sensor integration, and final full-system evaluation.
+
 
 These folders are designed to support modular development, allowing each component to be validated independently before system-wide integration.
 
