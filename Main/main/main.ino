@@ -12,11 +12,23 @@
       * Front/both → turn right (default)
 */
 
+<<<<<<< HEAD
 //////////////////// TUNE VALUES ////////////////////
 const int DRIVE_SPEED   = 100;     // forward speed (you can lower to be safe)
 const int TURN_SPEED    = 250;     // spin speed
 const int BACKUP_MS     = 500;     // backup duration after line/obstacle
 const int TURN_TIME_MS  = 1000;    // NOT used for cruise, only for line/obstacle
+=======
+//////////////////// USER TUNING ////////////////////
+// --- Line sensing (your sensors read HIGH on black) ---
+const bool INVERT_POLARITY = true;
+const int  BASELINE        = 650;   // white level
+const int  TRIP_DELTA      = 275;   // baseline + 275 ≈ 925 threshold
+const int  HYSTERESIS      = 80;
+const int  PRE_MARGIN      = 120;   // slow before threshold
+const float EMA_ALPHA      = 0.35f; // smoothing 0..1
+const int WDT_TIMEOUT      = 1280;   // 5 second watchdog timer
+>>>>>>> cf88b9933fde769efab8f5e1acab6d47da396ded
 
 unsigned long lastObstacleTime = 0;
 const unsigned long OBSTACLE_GRACE_MS = 2000; // Don't do cruise turns for 2 seconds after obstacle
@@ -353,6 +365,7 @@ void setup(){
   pinMode(R_TRIG, OUTPUT);
   pinMode(R_ECHO, INPUT);
 
+<<<<<<< HEAD
   cruiseStateStart = millis();
 
   Serial.println("READY: snowplow – old line detection + 3 ultrasonics + cruise pattern");
@@ -382,6 +395,25 @@ void loop(){
 
     cruiseInTurn = false;
     cruiseStateStart = millis();
+=======
+  // Watchdog timer
+  WDT->WDT_MR = WDT_MR_WDRSTEN | WDT_MR_WDV(WDT_TIMEOUT) | WDT_MR_WDD(WDT_TIMEOUT);
+
+  Serial.println(F("[Boustro] Cruise -> stop on black -> back -> U-turn -> push -> cruise"));
+  Serial.print(F("[PULSES_90]=")); Serial.print(PULSES_90);
+  Serial.print(F("  TURN_DUTY%=")); Serial.println(TURN_DUTY);
+}
+
+void loop(){
+  
+  // Reset the WDT
+  WDT->WDT_CR = WDT_CR_KEY_PASSWD | WDT_CR_WDRSTT;
+  
+  // emergency stop
+  if (Serial.available()){
+    char c = Serial.read();
+    if (c=='x' || c=='X'){ stopMotors(); while(1){} }
+>>>>>>> cf88b9933fde769efab8f5e1acab6d47da396ded
   }
   else {
     int obs = obstacleSideDetected();

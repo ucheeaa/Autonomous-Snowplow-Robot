@@ -3,7 +3,7 @@
 4-Wheel Motor Test (Arduino Due + Cytron drivers)
 All motors run at the same time*/
 
-const int MOTOR_DIR_PINS[4] = {22, 24, 26, 28}; // DIR pins
+const int MOTOR_DIR_PINS[4] = {22, 24, 26, 30}; // DIR pins
 const int MOTOR_PWM_PINS[4] = {4, 5, 6, 7};     // PWM pins
 
 void setup() {
