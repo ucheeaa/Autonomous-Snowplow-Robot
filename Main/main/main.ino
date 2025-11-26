@@ -28,8 +28,6 @@
           4) Then resumes cruise after a short grace period.
     - Cruise pattern has the lowest priority:
         It only runs when there is no line and no confirmed obstacle.
-
-  This is the FINAL bare-metal code used on the robot for the demo.
 */
 
 //////////////////// TUNE VALUES ////////////////////
