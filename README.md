@@ -148,6 +148,22 @@ All component testing completed individually before final integration.
 
 ---
 
+# Code Attribution
+
+All software in this project was written by **Team Violet** unless otherwise stated.  
+External code usage is **below the 25% limit** and is limited to:
+
+- Standard Arduino library functions (e.g., `analogRead()`, `digitalWrite()`, `pulseIn()`)
+- Common formulas such as converting ultrasonic echo duration to distance  
+  (`distance = duration / 29 / 2`)
+- Basic hardware initialization patterns from official Arduino documentation
+
+No third-party code, external project templates, or previously published snowplow codebases were used.  
+All control logic—including line detection thresholds, ultrasonic filtering, cruise pattern design,  
+motor control, hit counters, and obstacle handling—was developed by our team.
+
+---
+
 # Team Members
 
 Team Violet (G12):
