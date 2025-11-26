@@ -561,12 +561,11 @@ void setup() {
   Serial.println("Creating FreeRTOS tasks...");
 
   // Create tasks with appropriate priorities
-  // Motor has highest priority to ensure responsive control
+  // Motor has the highest priority to ensure responsive control
   xTaskCreate(taskMotorControl, "Motor", 256, NULL, 4, NULL);      // Highest
   xTaskCreate(taskLineSensors, "LineSens", 256, NULL, 3, NULL);    // High
-  xTaskCreate(taskMainControl, "Control", 512, NULL, 2, NULL);     // Medium
-  xTaskCreate(taskUltrasonics, "Ultrasonic", 512, NULL, 1, NULL);  // Low - runs infrequently
-
+  xTaskCreate(taskUltrasonics, "Ultrasonic", 512, NULL, 2, NULL);  // Medium
+  xTaskCreate(taskMainControl, "Control", 512, NULL, 1, NULL);     // Low - runs infrequently
   Serial.println("READY: Snowplow with FreeRTOS");
   
   // Start scheduler
