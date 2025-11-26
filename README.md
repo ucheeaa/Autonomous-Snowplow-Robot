@@ -62,7 +62,7 @@ Below are all component-level testing folders:
 
 Our project includes **two implementations**, both stored in the `Main/` directory:
 
-### 1. **Bare-Metal Final Controller (Used in Demo)**  
+### 1. **Bare-Metal Final Controller**  
 File: `Main/main.ino`  
 - Reliable real-time performance  
 - Smart line detection  
