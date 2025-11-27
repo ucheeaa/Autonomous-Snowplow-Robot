@@ -64,7 +64,7 @@ Our project uses a **single FreeRTOS-based control implementation**, located in 
 `Main/` directory.
 
 ### **FreeRTOS-Based Autonomous Controller**
-File: `Main/FreeRTOS_Prototype.ino`
+File: `Main/FreeRTOS_main.ino`
 
 - FreeRTOS architecture with concurrent, independent tasks
 - Dedicated tasks for:
@@ -151,9 +151,9 @@ All subsystems were developed and validated independently before integration:
 
 # Code Attribution
 
-All software in this project was written by **Team Violet** unless otherwise stated.
+All software in this project was written by Team Violet unless otherwise stated.
 
-External code usage is **below the 25% limit** and limited to:
+External code usage is below the 25% limit and limited to:
 - Standard Arduino library functions (e.g., `analogRead()`, `digitalWrite()`, `pulseIn()`)
 - Common ultrasonic distance conversion formula:  
   `distance = duration / 29 / 2`
