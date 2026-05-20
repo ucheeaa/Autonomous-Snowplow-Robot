@@ -11,11 +11,12 @@ This project was developed as part of **SYSC 4805 – Computer Systems Design La
 ## Features
 
 - Autonomous navigation within a taped boundary.
-- Smart line detection using six analog line sensors with independent left/right thresholds.
-- Obstacle avoidance using three ultrasonic sensors with median filtering and hit counters.
-- Coverage-based cruise behavior using timed straight motion and controlled turns.
-- Grace period after obstacle detection to prevent repeated triggers.
-- Modular, task-based architecture using FreeRTOS.
+- Boundary detection using six analog line sensors with calibrated left/right thresholds.
+- Obstacle detection using front and left ultrasonic sensors.
+- Line-first safety behavior: stop, reverse, and pivot when the boundary is detected.
+- Obstacle avoidance after the robot has entered the arena.
+- Grace period after line detection to prevent outside objects from triggering false obstacle avoidance.
+- Modular Arduino control logic for sensors, motors, and navigation behavior.
 
 ---
 
@@ -60,27 +61,23 @@ Each subsystem was validated independently before full integration.
 
 # Main Control Software
 
-Our project uses a **single FreeRTOS-based control implementation**, located in the
-`Main/` directory.
+The main control software is located in the `Main/` directory.
 
-### **FreeRTOS-Based Autonomous Controller**
-File: `Main/FreeRTOS_main.ino`
+### Arduino-Based Autonomous Snowplow Controller
 
-- FreeRTOS architecture with concurrent, independent tasks
-- Dedicated tasks for:
-  - Line sensor sampling and threshold evaluation
-  - Ultrasonic obstacle detection
-  - Motor command execution
-  - High-level decision and strategy logic
-- Shared robot state protected using mutexes
-- Motor commands issued through thread-safe queues
-- Robust line detection using independent left/right thresholds
-- Ultrasonic-based obstacle avoidance:
-  - Median-of-three filtering removes spurious echoes
-  - Hit counters require multiple confirmations before triggering
-- Coverage-oriented cruise behavior with timed straight segments and controlled turns
-- Grace period after obstacle events to avoid rapid re-triggering
-- Modular structure improves responsiveness and maintainability
+File: `Main/snowplow_main.ino`
+
+- Uses a single Arduino control loop for real-time robot behavior.
+- Reads six analog line sensors to detect black tape boundaries.
+- Uses ultrasonic sensors for close-range obstacle detection.
+- Prioritizes boundary detection over obstacle avoidance for safety.
+- Controls four DC motors using direction and PWM signals.
+- Executes predefined avoidance maneuvers:
+  - Stop
+  - Reverse
+  - Pivot turn
+  - Resume forward motion
+- Uses tuned thresholds and timing constants for reliable arena navigation.
 
 ---
 
@@ -96,10 +93,11 @@ File: `Main/FreeRTOS_main.ino`
   - Rejects invalid distance readings (<3 cm and >150 cm)
 
 ## Control Logic Layer
-- Line detection has highest priority (boundary protection)
-- Obstacle avoidance uses direction-aware turning logic
-- Cruise behavior provides systematic area coverage
-- FreeRTOS task scheduling ensures responsive sensor handling
+- Line detection has highest priority to prevent the robot from leaving the boundary.
+- When a boundary line is detected, the robot stops, reverses, turns right, and resumes motion.
+- Obstacle detection is enabled only after the robot has encountered the boundary at least once.
+- A delay after line detection prevents objects outside the arena from triggering false obstacle avoidance.
+- The robot uses simple rule-based logic for forward motion, line avoidance, and obstacle avoidance.
 
 ## Motor Control Layer
 - Abstracted motor interface (forward, reverse, pivot turns)
@@ -154,14 +152,13 @@ All subsystems were developed and validated independently before integration:
 All software in this project was written by Team Violet unless otherwise stated.
 
 External code usage is below the 25% limit and limited to:
-- Standard Arduino library functions (e.g., `analogRead()`, `digitalWrite()`, `pulseIn()`)
+
+- Standard Arduino library functions such as `analogRead()`, `digitalWrite()`, `analogWrite()`, and `pulseIn()`
 - Common ultrasonic distance conversion formula:  
   `distance = duration / 29 / 2`
 - Basic hardware initialization patterns from official Arduino documentation
 
-No third-party project codebases or previously published snowplow solutions were used.
-All control logic—including task structure, thresholds, filtering, cruise design,
-and avoidance behavior—was developed by the team.
+No third-party project codebases or previously published snowplow solutions were used. All control logic, including line detection, obstacle handling, motor control, timing constants, and avoidance behavior, was developed by the team.
 
 ---
 
@@ -169,7 +166,7 @@ and avoidance behavior—was developed by the team.
 
 **Team Violet (G12):**
 
-- Adel Jaber — 101228596  
-- Uchenna Obikwelu — 101241887  
-- Chanwoo Oh — 101118334  
-- Varrahan Uthayan — 101229572
+- Adel Jaber
+- Uchenna Obikwelu
+- Chanwoo Oh 
+- Varrahan Uthayan
